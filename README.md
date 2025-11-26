@@ -175,12 +175,12 @@ qa-agent/
 
 ## Key Features
 
-- ✅ Multi-format document ingestion (MD, TXT, JSON, HTML)
-- ✅ RAG-based test case generation (no hallucinations)
-- ✅ Selenium script generation with accurate selectors
-- ✅ Document grounding verification
-- ✅ Intuitive web interface
-- ✅ Downloadable test scripts
+- Multi-format document ingestion (MD, TXT, JSON, HTML)
+- RAG-based test case generation (no hallucinations)
+- Selenium script generation with accurate selectors
+- Document grounding verification
+- Intuitive web interface
+- Downloadable test scripts
 
 ## License
 
