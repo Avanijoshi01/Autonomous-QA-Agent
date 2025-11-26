@@ -1,0 +1,142 @@
+[
+  {
+    "Test_ID": "TC-001",
+    "Feature": "Discount Code",
+    "Test_Scenario": "Apply valid discount code SAVE15",
+    "Test_Steps": [
+      "Navigate to checkout page",
+      "Add Laptop ($999) to cart",
+      "Enter discount code 'SAVE15' in discount code field",
+      "Click Apply button",
+      "Verify discount message displays '15% discount applied!' in green",
+      "Verify cart total is reduced by 15% to $849.15"
+    ],
+    "Expected_Result": "Total price is reduced by 15% and success message is displayed",
+    "Grounded_In": "product_specs.md",
+    "Test_Type": "Positive"
+  },
+  {
+    "Test_ID": "TC-002",
+    "Feature": "Discount Code",
+    "Test_Scenario": "Apply invalid discount code",
+    "Test_Steps": [
+      "Navigate to checkout page",
+      "Add any product to cart",
+      "Enter invalid discount code 'INVALID123' in discount code field",
+      "Click Apply button",
+      "Verify error message displays 'Invalid discount code' in red",
+      "Verify cart total remains unchanged"
+    ],
+    "Expected_Result": "Error message displayed and no discount applied",
+    "Grounded_In": "product_specs.md",
+    "Test_Type": "Negative"
+  },
+  {
+    "Test_ID": "TC-003",
+    "Feature": "Form Validation",
+    "Test_Scenario": "Submit form with invalid email",
+    "Test_Steps": [
+      "Navigate to checkout page",
+      "Add product to cart",
+      "Fill Name field with 'John Doe'",
+      "Fill Email field with 'invalid-email' (no @ symbol)",
+      "Fill Address field with '123 Main St'",
+      "Click Pay Now button",
+      "Verify error message 'Please enter a valid email' displays in red below email field",
+      "Verify payment does not process"
+    ],
+    "Expected_Result": "Email validation error displayed and payment blocked",
+    "Grounded_In": "ui_ux_guide.txt",
+    "Test_Type": "Negative"
+  },
+  {
+    "Test_ID": "TC-004",
+    "Feature": "Shipping Method",
+    "Test_Scenario": "Select Express shipping and verify cost",
+    "Test_Steps": [
+      "Navigate to checkout page",
+      "Add Laptop ($999) to cart",
+      "Verify Standard shipping is selected by default",
+      "Verify cart total is $999 (no shipping charge)",
+      "Select Express shipping radio button",
+      "Verify cart total updates to $1009 ($999 + $10)"
+    ],
+    "Expected_Result": "Express shipping adds $10 to cart total",
+    "Grounded_In": "product_specs.md",
+    "Test_Type": "Positive"
+  },
+  {
+    "Test_ID": "TC-005",
+    "Feature": "Cart Functionality",
+    "Test_Scenario": "Update product quantity in cart",
+    "Test_Steps": [
+      "Navigate to checkout page",
+      "Add Wireless Mouse ($29) to cart",
+      "Verify cart shows quantity 1 and total $29",
+      "Change quantity to 3 using quantity input",
+      "Verify cart total updates to $87 (29 * 3)"
+    ],
+    "Expected_Result": "Cart total updates correctly when quantity changes",
+    "Grounded_In": "product_specs.md",
+    "Test_Type": "Positive"
+  },
+  {
+    "Test_ID": "TC-006",
+    "Feature": "Complete Checkout Flow",
+    "Test_Scenario": "Successful end-to-end checkout with all features",
+    "Test_Steps": [
+      "Navigate to checkout page",
+      "Add Laptop ($999) to cart",
+      "Add Wireless Mouse ($29) to cart",
+      "Verify subtotal is $1028",
+      "Apply discount code SAVE10",
+      "Verify 10% discount applied, subtotal becomes $925.20",
+      "Select Express shipping",
+      "Verify total is $935.20 ($925.20 + $10)",
+      "Fill customer name: 'Jane Smith'",
+      "Fill customer email: 'jane@example.com'",
+      "Fill customer address: '456 Oak Avenue, City, State'",
+      "Select PayPal payment method",
+      "Click Pay Now button",
+      "Verify 'Payment Successful!' message displays in green",
+      "Verify Pay Now button is disabled"
+    ],
+    "Expected_Result": "Complete checkout flow succeeds with all validations passing",
+    "Grounded_In": "user_flows.md, product_specs.md, ui_ux_guide.txt",
+    "Test_Type": "Positive"
+  },
+  {
+    "Test_ID": "TC-007",
+    "Feature": "Form Validation",
+    "Test_Scenario": "Submit form with all fields empty",
+    "Test_Steps": [
+      "Navigate to checkout page",
+      "Add product to cart",
+      "Leave all form fields empty",
+      "Click Pay Now button",
+      "Verify 'Name is required' error displays in red",
+      "Verify 'Please enter a valid email' error displays in red",
+      "Verify 'Address is required' error displays in red",
+      "Verify payment does not process"
+    ],
+    "Expected_Result": "All validation errors displayed and payment blocked",
+    "Grounded_In": "ui_ux_guide.txt",
+    "Test_Type": "Negative"
+  },
+  {
+    "Test_ID": "TC-008",
+    "Feature": "Cart Functionality",
+    "Test_Scenario": "Attempt checkout with empty cart",
+    "Test_Steps": [
+      "Navigate to checkout page",
+      "Do not add any products to cart",
+      "Fill all customer details correctly",
+      "Click Pay Now button",
+      "Verify alert message 'Your cart is empty!' is displayed",
+      "Verify payment does not process"
+    ],
+    "Expected_Result": "Empty cart detected and checkout prevented",
+    "Grounded_In": "user_flows.md",
+    "Test_Type": "Negative"
+  }
+]

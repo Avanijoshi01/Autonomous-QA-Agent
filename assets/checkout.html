@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Shop Checkout</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 1200px; margin: 0 auto; padding: 20px; }
+        .container { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+        .section { background: #f5f5f5; padding: 20px; border-radius: 8px; }
+        h1, h2 { color: #333; }
+        .product { border: 1px solid #ddd; padding: 15px; margin: 10px 0; background: white; }
+        .product button { background: #007bff; color: white; border: none; padding: 8px 16px; cursor: pointer; }
+        .cart-item { display: flex; justify-content: space-between; padding: 10px; border-bottom: 1px solid #ddd; }
+        input[type="text"], input[type="email"], textarea { width: 100%; padding: 8px; margin: 5px 0; box-sizing: border-box; }
+        .error { color: red; font-size: 12px; display: none; }
+        .radio-group { margin: 10px 0; }
+        #payButton { background: green; color: white; padding: 15px 30px; font-size: 18px; border: none; cursor: pointer; width: 100%; }
+        #payButton:disabled { background: #ccc; cursor: not-allowed; }
+        .success { color: green; font-size: 20px; font-weight: bold; display: none; }
+        #cartTotal { font-size: 20px; font-weight: bold; }
+        #discountSection { margin: 15px 0; }
+    </style>
+</head>
+<body>
+    <h1>E-Shop Checkout</h1>
+    
+    <div class="container">
+        <!-- Products Section -->
+        <div class="section">
+            <h2>Available Products</h2>
+            
+            <div class="product" data-product-id="1">
+                <h3>Laptop</h3>
+                <p>Price: $999</p>
+                <button class="add-to-cart" data-name="Laptop" data-price="999">Add to Cart</button>
+            </div>
+            
+            <div class="product" data-product-id="2">
+                <h3>Wireless Mouse</h3>
+                <p>Price: $29</p>
+                <button class="add-to-cart" data-name="Wireless Mouse" data-price="29">Add to Cart</button>
+            </div>
+            
+            <div class="product" data-product-id="3">
+                <h3>USB-C Cable</h3>
+                <p>Price: $15</p>
+                <button class="add-to-cart" data-name="USB-C Cable" data-price="15">Add to Cart</button>
+            </div>
+        </div>
+        
+        <!-- Cart and Checkout Section -->
+        <div class="section">
+            <h2>Shopping Cart</h2>
+            <div id="cartItems"></div>
+            
+            <div id="discountSection">
+                <label for="discountCode">Discount Code:</label>
+                <input type="text" id="discountCode" name="discountCode" placeholder="Enter code">
+                <button id="applyDiscount">Apply</button>
+                <span id="discountMessage"></span>
+            </div>
+            
+            <div id="shippingSection" class="radio-group">
+                <h3>Shipping Method</h3>
+                <label><input type="radio" name="shipping" value="standard" checked> Standard (Free)</label><br>
+                <label><input type="radio" name="shipping" value="express"> Express ($10)</label>
+            </div>
+            
+            <div id="cartTotal">Total: $0</div>
+            
+            <h2>Customer Details</h2>
+            <form id="checkoutForm">
+                <label for="customerName">Name *</label>
+                <input type="text" id="customerName" name="customerName" required>
+                <span class="error" id="nameError">Name is required</span>
+                
+                <label for="customerEmail">Email *</label>
+                <input type="email" id="customerEmail" name="customerEmail" required>
+                <span class="error" id="emailError">Please enter a valid email</span>
+                
+                <label for="customerAddress">Address *</label>
+                <textarea id="customerAddress" name="customerAddress" rows="3" required></textarea>
+                <span class="error" id="addressError">Address is required</span>
+                
+                <div class="radio-group">
+                    <h3>Payment Method</h3>
+                    <label><input type="radio" name="payment" value="credit" checked> Credit Card</label><br>
+                    <label><input type="radio" name="payment" value="paypal"> PayPal</label>
+                </div>
+                
+                <button type="submit" id="payButton">Pay Now</button>
+            </form>
+            
+            <div class="success" id="successMessage">Payment Successful!</div>
+        </div>
+    </div>
+
+    <script>
+        let cart = [];
+        let discountApplied = false;
+        let discountPercent = 0;
+
+        // Add to cart functionality
+        document.querySelectorAll('.add-to-cart').forEach(button => {
+            button.addEventListener('click', function() {
+                const name = this.dataset.name;
+                const price = parseFloat(this.dataset.price);
+                
+                const existing = cart.find(item => item.name === name);
+                if (existing) {
+                    existing.quantity++;
+                } else {
+                    cart.push({ name, price, quantity: 1 });
+                }
+                updateCart();
+            });
+        });
+
+        function updateCart() {
+            const cartDiv = document.getElementById('cartItems');
+            cartDiv.innerHTML = '';
+            
+            if (cart.length === 0) {
+                cartDiv.innerHTML = '<p>Cart is empty</p>';
+                document.getElementById('cartTotal').textContent = 'Total: $0';
+                return;
+            }
+            
+            cart.forEach((item, index) => {
+                const itemDiv = document.createElement('div');
+                itemDiv.className = 'cart-item';
+                itemDiv.innerHTML = `
+                    <span>${item.name} - $${item.price}</span>
+                    <input type="number" min="1" value="${item.quantity}" 
+                           onchange="updateQuantity(${index}, this.value)" 
+                           style="width: 60px;">
+                `;
+                cartDiv.appendChild(itemDiv);
+            });
+            
+            calculateTotal();
+        }
+
+        function updateQuantity(index, quantity) {
+            cart[index].quantity = parseInt(quantity);
+            updateCart();
+        }
+
+        function calculateTotal() {
+            let subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            
+            // Apply discount
+            if (discountApplied) {
+                subtotal = subtotal * (1 - discountPercent / 100);
+            }
+            
+            // Add shipping
+            const shipping = document.querySelector('input[name="shipping"]:checked').value;
+            const shippingCost = shipping === 'express' ? 10 : 0;
+            
+            const total = subtotal + shippingCost;
+            document.getElementById('cartTotal').textContent = `Total: $${total.toFixed(2)}`;
+        }
+
+        // Discount code
+        document.getElementById('applyDiscount').addEventListener('click', function() {
+            const code = document.getElementById('discountCode').value.trim();
+            const message = document.getElementById('discountMessage');
+            
+            if (code === 'SAVE15') {
+                discountApplied = true;
+                discountPercent = 15;
+                message.textContent = '15% discount applied!';
+                message.style.color = 'green';
+            } else if (code === 'SAVE10') {
+                discountApplied = true;
+                discountPercent = 10;
+                message.textContent = '10% discount applied!';
+                message.style.color = 'green';
+            } else {
+                message.textContent = 'Invalid discount code';
+                message.style.color = 'red';
+            }
+            calculateTotal();
+        });
+
+        // Shipping change
+        document.querySelectorAll('input[name="shipping"]').forEach(radio => {
+            radio.addEventListener('change', calculateTotal);
+        });
+
+        // Form validation and submission
+        document.getElementById('checkoutForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            let isValid = true;
+            
+            // Validate name
+            const name = document.getElementById('customerName').value.trim();
+            if (!name) {
+                document.getElementById('nameError').style.display = 'block';
+                isValid = false;
+            } else {
+                document.getElementById('nameError').style.display = 'none';
+            }
+            
+            // Validate email
+            const email = document.getElementById('customerEmail').value.trim();
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!email || !emailRegex.test(email)) {
+                document.getElementById('emailError').style.display = 'block';
+                isValid = false;
+            } else {
+                document.getElementById('emailError').style.display = 'none';
+            }
+            
+            // Validate address
+            const address = document.getElementById('customerAddress').value.trim();
+            if (!address) {
+                document.getElementById('addressError').style.display = 'block';
+                isValid = false;
+            } else {
+                document.getElementById('addressError').style.display = 'none';
+            }
+            
+            // Check cart
+            if (cart.length === 0) {
+                alert('Your cart is empty!');
+                isValid = false;
+            }
+            
+            if (isValid) {
+                document.getElementById('successMessage').style.display = 'block';
+                document.getElementById('payButton').disabled = true;
+            }
+        });
+    </script>
+</body>
+</html>

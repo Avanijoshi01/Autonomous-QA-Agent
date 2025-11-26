@@ -1,0 +1,122 @@
+{
+  "api_version": "1.0",
+  "base_url": "https://api.eshop.com/v1",
+  "endpoints": {
+    "apply_coupon": {
+      "method": "POST",
+      "path": "/cart/apply-coupon",
+      "description": "Apply discount coupon to cart",
+      "request_body": {
+        "code": "string (required) - Coupon code to apply"
+      },
+      "responses": {
+        "200": {
+          "description": "Coupon applied successfully",
+          "body": {
+            "success": true,
+            "discount_percent": 15,
+            "message": "15% discount applied!"
+          }
+        },
+        "400": {
+          "description": "Invalid coupon code",
+          "body": {
+            "success": false,
+            "message": "Invalid discount code"
+          }
+        }
+      }
+    },
+    "calculate_shipping": {
+      "method": "POST",
+      "path": "/cart/calculate-shipping",
+      "description": "Calculate shipping cost",
+      "request_body": {
+        "method": "string (required) - 'standard' or 'express'"
+      },
+      "responses": {
+        "200": {
+          "description": "Shipping cost calculated",
+          "body": {
+            "method": "express",
+            "cost": 10,
+            "delivery_days": "1-2"
+          }
+        }
+      }
+    },
+    "submit_order": {
+      "method": "POST",
+      "path": "/orders/submit",
+      "description": "Submit order for processing",
+      "request_body": {
+        "customer_name": "string (required)",
+        "customer_email": "string (required) - Valid email format",
+        "customer_address": "string (required)",
+        "cart_items": "array (required) - List of cart items",
+        "shipping_method": "string (required) - 'standard' or 'express'",
+        "payment_method": "string (required) - 'credit' or 'paypal'",
+        "discount_code": "string (optional)"
+      },
+      "responses": {
+        "200": {
+          "description": "Order submitted successfully",
+          "body": {
+            "success": true,
+            "order_id": "ORD-12345",
+            "message": "Payment Successful!",
+            "total_amount": 1008.00
+          }
+        },
+        "400": {
+          "description": "Validation error",
+          "body": {
+            "success": false,
+            "errors": {
+              "customer_email": "Please enter a valid email",
+              "cart_items": "Cart cannot be empty"
+            }
+          }
+        }
+      }
+    },
+    "get_products": {
+      "method": "GET",
+      "path": "/products",
+      "description": "Get list of available products",
+      "responses": {
+        "200": {
+          "description": "Products retrieved successfully",
+          "body": {
+            "products": [
+              {
+                "id": 1,
+                "name": "Laptop",
+                "price": 999,
+                "category": "Electronics"
+              },
+              {
+                "id": 2,
+                "name": "Wireless Mouse",
+                "price": 29,
+                "category": "Accessories"
+              },
+              {
+                "id": 3,
+                "name": "USB-C Cable",
+                "price": 15,
+                "category": "Accessories"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "validation_rules": {
+    "email": "Must match pattern: ^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$",
+    "discount_codes": ["SAVE15", "SAVE10"],
+    "shipping_methods": ["standard", "express"],
+    "payment_methods": ["credit", "paypal"]
+  }
+}

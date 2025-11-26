@@ -1,0 +1,112 @@
+E-Shop UI/UX Guidelines
+
+=== Form Validation ===
+
+Required Fields:
+- Customer Name (required)
+- Customer Email (required)
+- Customer Address (required)
+
+Validation Rules:
+1. Name Field:
+   - Must not be empty
+   - Error message: "Name is required"
+   - Error text color: RED
+
+2. Email Field:
+   - Must not be empty
+   - Must match email format (contains @ and domain)
+   - Error message: "Please enter a valid email"
+   - Error text color: RED
+
+3. Address Field:
+   - Must not be empty
+   - Error message: "Address is required"
+   - Error text color: RED
+
+Error Display:
+- Errors should be displayed inline below the respective field
+- Errors should only appear after form submission attempt
+- Errors should disappear when field is corrected
+
+=== Button Styling ===
+
+Add to Cart Buttons:
+- Background color: Blue (#007bff)
+- Text color: White
+- Padding: 8px 16px
+
+Pay Now Button:
+- Background color: GREEN
+- Text color: White
+- Font size: 18px
+- Padding: 15px 30px
+- Full width
+- Disabled state: Gray background (#ccc)
+
+Apply Discount Button:
+- Standard button styling
+- Should trigger discount validation
+
+=== Success Messages ===
+
+Payment Success:
+- Message: "Payment Successful!"
+- Color: GREEN
+- Font size: 20px
+- Font weight: Bold
+- Should only display after successful form validation
+
+Discount Success:
+- Message format: "X% discount applied!" (where X is the discount percentage)
+- Color: GREEN
+- Display next to discount code input
+
+=== Error Messages ===
+
+Invalid Discount Code:
+- Message: "Invalid discount code"
+- Color: RED
+- Display next to discount code input
+
+Empty Cart:
+- Alert message: "Your cart is empty!"
+- Should prevent checkout if cart is empty
+
+=== Layout ===
+
+Page Structure:
+- Two-column grid layout
+- Left column: Product listing
+- Right column: Cart and checkout form
+- Maximum width: 1200px
+- Centered on page
+
+Product Cards:
+- White background
+- Border: 1px solid #ddd
+- Padding: 15px
+- Margin: 10px vertical
+
+Section Backgrounds:
+- Background color: #f5f5f5
+- Padding: 20px
+- Border radius: 8px
+
+=== Interactive Elements ===
+
+Radio Buttons:
+- Shipping method selection (Standard/Express)
+- Payment method selection (Credit Card/PayPal)
+- Default selections should be pre-checked
+
+Number Input (Quantity):
+- Width: 60px
+- Minimum value: 1
+- Should update cart total on change
+
+Text Inputs:
+- Full width
+- Padding: 8px
+- Margin: 5px vertical
+- Box-sizing: border-box
